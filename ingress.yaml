@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nginx-app
+  namespace: cicd
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+  labels:
+    app: nginx-app
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: nginx-app.difitest.demo.cequence.ai
+    http:
+      paths:
+      - path: /
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nginx-app
+            port:
+              number: 80
+  tls:
+  - hosts:
+    - nginx-app.difitest.demo.cequence.ai
+    secretName: wildcard-difitest-tls
